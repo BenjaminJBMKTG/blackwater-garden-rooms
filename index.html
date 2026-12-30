@@ -89,17 +89,17 @@
         </div>
 
         <figure class="plan-figure plan-hero">
-  <svg class="plan-svg" viewBox="0 0 320 470" width="320" height="470" role="img" aria-labelledby="plan-title plan-desc" xmlns="http://www.w3.org/2000/svg" font-family="Libre Franklin, Helvetica, Arial, sans-serif">
+  <svg class="plan-svg" viewBox="8 0 284 470" width="284" height="470" role="img" aria-labelledby="plan-title plan-desc" xmlns="http://www.w3.org/2000/svg" font-family="Libre Franklin, Helvetica, Arial, sans-serif">
     <title id="plan-title">Plan of a house plot showing the Class E limits for a garden room</title>
     <desc id="plan-desc">A scale plan. The road is at the top, then the front garden and the house, whose road-facing wall is the principal elevation. Nothing can go forward of that wall under Class E. A shaded strip 2 metres wide runs along the plot boundary, where the overall height is capped at 2.5 metres. A garden room in the rear garden, more than 2 metres from the boundary, can be up to 3 metres high, or 4 metres with a dual-pitched roof, with eaves no higher than 2.5 metres.</desc>
     <style>
       .pl-line { stroke: #111; stroke-width: 1.5; fill: none; }
       .pl-bound { stroke: #111; stroke-width: 2.5; fill: none; }
       .pl-dim { stroke: #3d3d3d; stroke-width: 1; }
-      .pl-t { fill: #111; font-size: 15px; }
-      .pl-b { fill: #111; font-size: 15px; font-weight: 700; }
-      .pl-w { fill: #fff; font-size: 16px; font-weight: 700; }
-      .pl-s { fill: #1c1c1c; font-size: 14px; }
+      .pl-t { fill: #111; font-size: 16px; }
+      .pl-b { fill: #111; font-size: 16px; font-weight: 700; }
+      .pl-w { fill: #fff; font-size: 17px; font-weight: 700; }
+      .pl-s { fill: #1c1c1c; font-size: 15px; }
     </style>
     <defs>
       <marker id="plan-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -108,8 +108,8 @@
     </defs>
 
     <!-- road -->
-    <rect x="0" y="0" width="320" height="30" fill="#eeeeee"/>
-    <line x1="0" y1="30" x2="320" y2="30" class="pl-line"/>
+    <rect x="8" y="0" width="284" height="30" fill="#eeeeee"/>
+    <line x1="8" y1="30" x2="292" y2="30" class="pl-line"/>
     <text x="160" y="21" text-anchor="middle" class="pl-b">Road</text>
 
     <!-- plot: 20m wide, 30m deep, 10 units per metre -->
@@ -136,10 +136,10 @@
     <text x="150" y="307" text-anchor="middle" class="pl-s">dual-pitched</text>
 
     <!-- 2m dimension across the left strip -->
-    <line x1="50" y1="300" x2="70" y2="300" class="pl-dim"/>
-    <line x1="50" y1="295" x2="50" y2="305" class="pl-dim"/>
-    <line x1="70" y1="295" x2="70" y2="305" class="pl-dim"/>
-    <text x="60" y="318" text-anchor="middle" class="pl-b">2m</text>
+    <line x1="50" y1="197" x2="70" y2="197" class="pl-dim"/>
+    <line x1="50" y1="192" x2="50" y2="202" class="pl-dim"/>
+    <line x1="70" y1="192" x2="70" y2="202" class="pl-dim"/>
+    <text x="78" y="202" class="pl-b">2m</text>
 
     <!-- scale bar -->
     <line x1="50" y1="362" x2="150" y2="362" stroke="#111" stroke-width="1.5"/>
@@ -152,11 +152,11 @@
     <text x="250" y="372" text-anchor="end" class="pl-s">Scale plan</text>
 
     <!-- key -->
-    <rect x="50" y="398" width="16" height="12" fill="#d3c7ad" stroke="#6b5a3e" stroke-width="1"/>
-    <text x="72" y="409" class="pl-s">Within 2m of boundary: 2.5m max</text>
-    <line x1="50" y1="428" x2="66" y2="428" stroke="#6b5a3e" stroke-width="4"/>
-    <text x="72" y="433" class="pl-s">Principal elevation faces road</text>
-    <text x="50" y="458" class="pl-s">Eaves: 2.5m max. Single storey only.</text>
+    <rect x="16" y="398" width="16" height="12" fill="#d3c7ad" stroke="#6b5a3e" stroke-width="1"/>
+    <text x="40" y="409" class="pl-s">Within 2m of boundary: 2.5m max</text>
+    <line x1="16" y1="428" x2="32" y2="428" stroke="#6b5a3e" stroke-width="4"/>
+    <text x="40" y="433" class="pl-s">Principal elevation faces road</text>
+    <text x="16" y="458" class="pl-s">Eaves: 2.5m max. Single storey only.</text>
   </svg>
   <ul class="plan-notes">
     <li><strong>Within 2m of a boundary:</strong> 2.5m maximum overall height.</li>
@@ -268,7 +268,7 @@
       <label><input type="radio" name="designated" value="no"> Neither</label>
       <label><input type="radio" name="designated" value="unsure" checked> Not sure</label>
     </fieldset>
-    <fieldset>
+    <fieldset data-dedham-question>
       <legend>If it is in the Dedham Vale National Landscape, would it be more than 20m from the house and larger than 10 square metres?</legend>
       <label><input type="radio" name="dedham" value="yes"> Yes</label>
       <label><input type="radio" name="dedham" value="no"> No</label>
@@ -289,11 +289,11 @@
     <div class="checker-numbers">
       <div class="form-field">
         <label for="pd-height">Overall height, in metres</label>
-        <input id="pd-height" name="height" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 2.5">
+        <input id="pd-height" name="height" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.5">
       </div>
       <div class="form-field">
         <label for="pd-eaves">Eaves height, in metres</label>
-        <input id="pd-eaves" name="eaves" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 2.3">
+        <input id="pd-eaves" name="eaves" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.3">
       </div>
     </div>
     <fieldset>

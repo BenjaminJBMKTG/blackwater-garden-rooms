@@ -534,3 +534,5 @@ h2 { color: var(--ink); }
 .checker-links { margin-top: 1rem; }
 .essex-notes p { max-width: 40rem; }
 @media (max-width: 520px) { .checker-numbers { grid-template-columns: 1fr; } }
+
+.checker-form fieldset[hidden] { display: none; }

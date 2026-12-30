@@ -1,34 +1,46 @@
-
 /* Permitted development checker. Uses only the Class E rules set out on this site. No network calls. */
 (function () {
-  var forms = document.querySelectorAll('form[data-pd-checker]');
-  if (!forms.length) return;
+  var radios = ['property', 'listed', 'position', 'designated', 'dedham', 'boundary', 'roof', 'coverage', 'sleeping'];
 
-  function val(form, name) {
-    var el = form.querySelector('input[name="' + name + '"]:checked');
-    return el ? el.value : 'unsure';
-  }
-  function num(form, name) {
-    var el = form.querySelector('[name="' + name + '"]');
-    if (!el || el.value.trim() === '') return null;
-    var n = parseFloat(el.value);
-    return isNaN(n) ? null : n;
-  }
-
-  function assess(form) {
+  function assessData(data) {
     var fails = [];
     var checks = [];
-    var property = val(form, 'property');
-    var listed = val(form, 'listed');
-    var position = val(form, 'position');
-    var designated = val(form, 'designated');
-    var dedham = val(form, 'dedham');
-    var boundary = val(form, 'boundary');
-    var roof = val(form, 'roof');
-    var coverage = val(form, 'coverage');
-    var sleeping = val(form, 'sleeping');
-    var height = num(form, 'height');
-    var eaves = num(form, 'eaves');
+    var property = data.property;
+    var listed = data.listed;
+    var position = data.position;
+    var designated = data.designated;
+    var dedham = data.dedham;
+    var boundary = data.boundary;
+    var roof = data.roof;
+    var coverage = data.coverage;
+    var sleeping = data.sleeping;
+
+    var dimensionErrors = {};
+    var height = dimension(data.height, 'overall height', 'height');
+    var eaves = dimension(data.eaves, 'eaves height', 'eaves');
+
+    function dimension(raw, label, name) {
+      if (name === 'height' ? data.heightBad : data.eavesBad) {
+        dimensionErrors[name] = 'Enter the ' + label + ' as a number greater than 0, in metres.';
+        return null;
+      }
+      var text = raw === null || raw === undefined ? '' : String(raw).trim();
+      if (text === '') return null;
+      if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) {
+        dimensionErrors[name] = 'Enter the ' + label + ' as a number greater than 0, in metres.';
+        return null;
+      }
+      var n = Number(text);
+      if (!isFinite(n) || n <= 0) {
+        dimensionErrors[name] = 'Enter the ' + label + ' as a number greater than 0, in metres.';
+        return null;
+      }
+      return n;
+    }
+
+    if (dimensionErrors.height || dimensionErrors.eaves) {
+      return { errors: dimensionErrors, answer: '', lead: '', fails: [], checks: [] };
+    }
 
     if (property === 'flat') fails.push('Class E permitted development for outbuildings applies to houses, not flats or maisonettes.');
     else if (property === 'unsure') checks.push('Check that the property is a house. Flats and maisonettes do not have these permitted development rights.');
@@ -66,12 +78,15 @@
       } else if (height > 3) {
         checks.push('More than 2m from a boundary, the limit is 4m with a dual-pitched roof and 3m for any other roof. Check the roof type.');
       }
-      if (eaves === null) checks.push('Enter the eaves height. Eaves must be no higher than 2.5m.');
-      else if (eaves > 2.5) fails.push('Eaves must be no higher than 2.5m. You entered ' + eaves + 'm.');
     } else {
       checks.push('Check how far the garden room would be from the nearest boundary. Within 2m, the overall height limit is 2.5m.');
       if (height !== null && height > 4) fails.push('The maximum overall height under Class E is 4m. You entered ' + height + 'm.');
     }
+
+    if (eaves !== null && eaves > 2.5) fails.push('Eaves must be no higher than 2.5m. You entered ' + eaves + 'm.');
+    else if (eaves === null && boundary !== 'yes') checks.push('Enter the eaves height. Eaves must be no higher than 2.5m.');
+
+    if (eaves !== null && height !== null && eaves > height) checks.push('The eaves height cannot be greater than the overall height. Check both dimensions.');
 
     if (coverage === 'yes') fails.push('Outbuildings and extensions together must cover no more than half the land around the original house.');
     else if (coverage === 'unsure') checks.push('Check that outbuildings and extensions together would cover no more than half the land around the original house.');
@@ -93,8 +108,86 @@
     return { answer: answer, lead: lead, fails: fails, checks: checks };
   }
 
+  function defaults(data) {
+    var d = {};
+    radios.forEach(function (name) {
+      d[name] = data[name] || (name === 'dedham' ? 'na' : 'unsure');
+    });
+    d.height = data.height;
+    d.eaves = data.eaves;
+    d.heightBad = data.heightBad;
+    d.eavesBad = data.eavesBad;
+    return d;
+  }
+  function assessDataSafe(data) { return assessData(defaults(data)); }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { assess: assessDataSafe };
+  }
+  if (typeof document === 'undefined') return;
+
+  var forms = document.querySelectorAll('form[data-pd-checker]');
+  if (!forms.length) return;
+
+  function assess(form) {
+    var d = {};
+    radios.forEach(function (name) {
+      var el = form.querySelector('input[name="' + name + '"]:checked');
+      if (el) d[name] = el.value;
+    });
+    ['height', 'eaves'].forEach(function (name) {
+      var el = form.querySelector('[name="' + name + '"]');
+      d[name] = el ? el.value : '';
+      d[name + 'Bad'] = !!(el && el.validity && el.validity.badInput);
+    });
+    return assessDataSafe(d);
+  }
+
+  function val(form, name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : 'unsure';
+  }
+
+  function errorEl(field) {
+    var id = field.id + '-error';
+    var el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement('p');
+      el.className = 'field-error';
+      el.id = id;
+      field.insertAdjacentElement('afterend', el);
+    }
+    return el;
+  }
+
+  function showErrors(form, errors, focus) {
+    var first = null;
+    ['height', 'eaves'].forEach(function (name) {
+      var field = form.querySelector('[name="' + name + '"]');
+      if (!field) return;
+      var msg = errors && errors[name] ? errors[name] : '';
+      var el = errorEl(field);
+      el.textContent = msg;
+      if (msg) {
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', el.id);
+        if (!first) first = field;
+      } else {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+      }
+    });
+    if (first && focus) first.focus();
+  }
+
   function render(form, r) {
     var out = form.parentNode.querySelector('[data-pd-result]');
+    if (r.errors) {
+      out.innerHTML = '';
+      showErrors(form, r.errors, true);
+      return;
+    }
+    showErrors(form, null, false);
     var html = '<p class="checker-answer"><strong>' + r.answer + '</strong></p><p>' + r.lead + '</p>';
     var items = r.fails.concat(r.checks);
     if (items.length) {
@@ -106,9 +199,56 @@
   }
 
   forms.forEach(function (form) {
+    var out = form.parentNode.querySelector('[data-pd-result]');
+    var dedham = form.querySelector('[data-dedham-question]');
+    var mobile = window.matchMedia('(max-width: 760px)');
+
+    function syncDedham(userChanged) {
+      if (!dedham) return;
+      var relevant = val(form, 'designated') === 'national';
+      var hide = mobile.matches && !relevant;
+      if (!relevant && userChanged) {
+        dedham.querySelectorAll('input').forEach(function (el) { el.checked = el.defaultChecked; });
+      }
+      dedham.hidden = hide;
+      dedham.disabled = hide;
+    }
+
+    function clearResult() {
+      out.innerHTML = '';
+    }
+
+    function changed(e) {
+      clearResult();
+      var isDesignated = e && e.target && e.target.name === 'designated';
+      syncDedham(isDesignated);
+      var hasErrors = form.querySelector('[aria-invalid="true"]');
+      if (hasErrors) {
+        var r = assess(form);
+        showErrors(form, r.errors || null, false);
+      }
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       render(form, assess(form));
     });
+    form.addEventListener('input', changed);
+    form.addEventListener('change', changed);
+    form.addEventListener('reset', function () {
+      setTimeout(function () {
+        clearResult();
+        showErrors(form, null, false);
+        syncDedham(false);
+      }, 0);
+    });
+    function onViewport() { syncDedham(false); }
+    if (mobile.addEventListener) mobile.addEventListener('change', onViewport);
+    else if (mobile.addListener) mobile.addListener(onViewport);
+    window.addEventListener('pageshow', function () {
+      clearResult();
+      syncDedham(false);
+    });
+    syncDedham(false);
   });
 })();

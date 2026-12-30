@@ -1,5 +1,24 @@
 /* Blackwater Garden Rooms: navigation, form validation */
 (function () {
+  // Open the FAQ named by the URL fragment
+  function openLinkedFaq() {
+    if (!window.location.hash) return;
+    var id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); }
+    catch (e) { return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    var details = target.tagName === 'DETAILS' ? target : target.closest('details');
+    if (details) {
+      details.open = true;
+      target.scrollIntoView({ block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', openLinkedFaq);
+  window.addEventListener('load', openLinkedFaq);
+  window.addEventListener('pageshow', openLinkedFaq);
+  openLinkedFaq();
+
   // Mobile navigation drawer
   var toggle = document.querySelector('.nav-toggle');
   var drawer = document.getElementById('mobile-drawer');
