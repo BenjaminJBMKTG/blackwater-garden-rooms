@@ -548,7 +548,8 @@ h2 { color: var(--ink); }
 .tick-list li { position: relative; padding-left: 1.8rem; margin-bottom: 0.55rem; }
 .tick-list li::before { content: ""; position: absolute; left: 0; top: 0.28rem; width: 0.95rem; height: 0.95rem; border: 1.5px solid #111; }
 .checklist-download { margin-top: 1rem; }
-.checklist-sheet { max-width: 46rem; }
+.checklist-sheet { max-width: 36rem; }
+.checklist-sheet .tick-list li, .checklist-sheet p { max-width: 36rem; }
 
 @media print {
   .site-header, .mobile-drawer, .site-footer, .checklist-download, .breadcrumb, .skip-link, .nav-toggle { display: none !important; }
