@@ -536,3 +536,39 @@ h2 { color: var(--ink); }
 @media (max-width: 520px) { .checker-numbers { grid-template-columns: 1fr; } }
 
 .checker-form fieldset[hidden] { display: none; }
+
+.lookup-layout { max-width: 42rem; }
+.lookup-form { display: flex; flex-wrap: wrap; align-items: end; gap: 0.8rem 1rem; margin-bottom: 1rem; }
+.lookup-form .form-field { flex: 1 1 14rem; margin: 0; }
+.lookup-result:empty { display: none; }
+.lookup-result { margin: 1rem 0; }
+.restriction-list { padding-left: 1.1rem; }
+.restriction-list li { margin-bottom: 0.55rem; }
+.tick-list { list-style: none; padding-left: 0; }
+.tick-list li { position: relative; padding-left: 1.8rem; margin-bottom: 0.55rem; }
+.tick-list li::before { content: ""; position: absolute; left: 0; top: 0.28rem; width: 0.95rem; height: 0.95rem; border: 1.5px solid #111; }
+.checklist-download { margin-top: 1rem; }
+.checklist-sheet { max-width: 46rem; }
+
+@media print {
+  .site-header, .mobile-drawer, .site-footer, .checklist-download, .breadcrumb, .skip-link, .nav-toggle { display: none !important; }
+  body { background: #fff; color: #111; }
+  .page-hero, .section { padding: 0.4rem 0; }
+  .checklist-sheet, .container { max-width: none; }
+  a { color: #111; text-decoration: none; }
+  .tick-list li { break-inside: avoid; }
+  table { break-inside: avoid; }
+  @page { size: A4; margin: 14mm; }
+}
+
+@media print {
+  table.stack, table.stack tbody, table.stack thead, table.stack tr, table.stack td, table.stack th { display: revert; width: auto; }
+  table.stack thead { display: table-header-group; }
+  table.stack tbody { display: table-row-group; }
+  table.stack tr { display: table-row; }
+  table.stack td, table.stack th { display: table-cell; }
+  table.stack td::before, table.stack th::before { content: none; }
+  .page-hero h1 { font-size: 22pt; }
+  .checklist-sheet, .page-hero .lead { font-size: 10.5pt; }
+  h2 { font-size: 13pt; margin-top: 0.7rem; }
+}

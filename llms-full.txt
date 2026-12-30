@@ -17,3 +17,15 @@ Positioning: Independent planning, cost, and foundation guide plus partner build
 - The hero is a scale plan of an example 20m by 30m plot. It marks the road, the principal elevation facing the road, and a shaded 2m strip along the boundary. Limits shown: 2.5m maximum overall height within 2m of a boundary; 3m otherwise, or 4m with a dual-pitched roof; eaves no higher than 2.5m; single storey only; no outbuilding forward of the principal elevation; outbuildings and extensions together no more than half the land around the original house. Source: Planning Portal outbuildings guidance.
 - A permitted development checker on the homepage asks whether the property is a house or a flat or maisonette, whether it is listed, where the garden room would go, whether the plot is in a conservation area or the Dedham Vale National Landscape, distance from the boundary, roof type, overall height, eaves height, whether coverage would exceed half the land around the original house, and whether it would include sleeping accommodation. It answers likely permitted development, likely needs planning permission, or check with your council, with reasons. It is a guide, not a legal decision, and links to the planning guide, the Planning Portal and the Lawful Development Certificate note.
 - Essex notes on the homepage: conservation areas including Old Moulsham, Writtle and Great Baddow in Chelmsford, and Leigh and Chalkwell in Southend-on-Sea; shrinkable London Clay across much of Chelmsford, Brentwood, Maldon, Basildon and Southend-on-Sea; Flood Zones 2 and 3 around Heybridge, Goldhanger, Tollesbury and the Crouch and Blackwater estuaries.
+
+## Essex planning restrictions lookup
+- URL: https://www.blackwatergardenrooms.co.uk/essex-planning-restrictions-checker
+- Enter an Essex postcode. Postcodes.io returns coordinates, then planning.data.gov.uk is queried for conservation areas, Article 4 direction areas, the Dedham Vale National Landscape, Green Belt and flood risk zones, plus listed buildings within about 100 metres.
+- If no records are found, the page says no records were found in the national datasets, that the data is incomplete, and that the user should check with their council. It does not say there are no restrictions.
+- The permitted development checker on the same page uses the lookup. A conservation area, National Landscape or Article 4 record leads to check with your council rather than likely permitted development.
+
+## Garden room builder checklist
+- URL: https://www.blackwatergardenrooms.co.uk/garden-room-builder-checklist
+- PDF: https://www.blackwatergardenrooms.co.uk/assets/garden-room-builder-checklist.pdf
+- Printable checklist based on the choosing a builder and deposits guide. It covers Companies House, insurance, a written contract, stage payments, deposit protection, planning responsibility, building regulations sign-off and red flags. No email is required.
+

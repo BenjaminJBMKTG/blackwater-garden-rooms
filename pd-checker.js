@@ -88,6 +88,11 @@
 
     if (eaves !== null && height !== null && eaves > height) checks.push('The eaves height cannot be greater than the overall height. Check both dimensions.');
 
+    if (data.lookupArticle4 === 'yes') checks.push('The postcode lookup found an Article 4 direction area at or near this postcode. An Article 4 direction can remove permitted development rights, so check with your council.');
+    if (data.lookupConservation === 'yes' && designated !== 'conservation') checks.push('The postcode lookup found a conservation area at or near this postcode. Check the conservation area rules with your council.');
+    if (data.lookupNational === 'yes' && designated !== 'national') checks.push('The postcode lookup found a National Landscape at or near this postcode. Check the designated-land rules with your council.');
+    if (data.lookupListed === 'yes' && listed !== 'yes') checks.push('The postcode lookup found listed buildings near this postcode. That does not show whether your own building is listed. Check before relying on permitted development.');
+
     if (coverage === 'yes') fails.push('Outbuildings and extensions together must cover no more than half the land around the original house.');
     else if (coverage === 'unsure') checks.push('Check that outbuildings and extensions together would cover no more than half the land around the original house.');
 
@@ -117,6 +122,10 @@
     d.eaves = data.eaves;
     d.heightBad = data.heightBad;
     d.eavesBad = data.eavesBad;
+    d.lookupArticle4 = data.lookupArticle4;
+    d.lookupConservation = data.lookupConservation;
+    d.lookupNational = data.lookupNational;
+    d.lookupListed = data.lookupListed;
     return d;
   }
   function assessDataSafe(data) { return assessData(defaults(data)); }
@@ -140,6 +149,10 @@
       d[name] = el ? el.value : '';
       d[name + 'Bad'] = !!(el && el.validity && el.validity.badInput);
     });
+    d.lookupArticle4 = form.getAttribute('data-lookup-article4') || '';
+    d.lookupConservation = form.getAttribute('data-lookup-conservation') || '';
+    d.lookupNational = form.getAttribute('data-lookup-national') || '';
+    d.lookupListed = form.getAttribute('data-lookup-listed') || '';
     return assessDataSafe(d);
   }
 
@@ -235,6 +248,9 @@
     });
     form.addEventListener('input', changed);
     form.addEventListener('change', changed);
+    form.addEventListener('bgr-lookup', function () {
+      clearResult();
+    });
     form.addEventListener('reset', function () {
       setTimeout(function () {
         clearResult();
