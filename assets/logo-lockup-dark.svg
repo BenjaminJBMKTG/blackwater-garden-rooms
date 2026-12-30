@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 40" fill="none" role="img" aria-label="Blackwater Garden Rooms">
+  <rect x="0" y="2" width="36" height="36" rx="5" fill="#2C523D"/>
+  <path d="M7 16.5L29 11.5V26H7V16.5Z" stroke="#F8F6F1" stroke-width="1.9"/>
+  <line x1="15" y1="14.7" x2="15" y2="26" stroke="#D4A676" stroke-width="1.7"/>
+  <line x1="7" y1="29.5" x2="29" y2="29.5" stroke="#D4A676" stroke-width="1.9"/>
+  <text x="46" y="19" fill="#F8F6F1" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="600" letter-spacing="-0.01em">Blackwater</text>
+  <text x="46" y="33" fill="#B5C1BA" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.14em">GARDEN ROOMS</text>
+</svg>
