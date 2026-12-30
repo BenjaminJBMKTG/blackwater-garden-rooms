@@ -67,7 +67,12 @@
         if (v && /[^\d\s+()-]/.test(v)) return 'Use digits only in the phone number.';
         return '';
       }
-      if (field.required && !v) return 'Fill in the ' + labelFor(field).toLowerCase() + ' field.';
+      if (field.required && !v) {
+        if (field.name === 'name') return 'Enter your name.';
+        if (field.name === 'postcode') return 'Enter your Essex postcode.';
+        if (field.name === 'project_type') return 'Choose a project type.';
+        return 'Fill in the ' + labelFor(field) + ' field.';
+      }
       if (field === postcode && v && !POSTCODE.test(v)) return 'Enter a UK postcode, for example CM1 1AB.';
       return '';
     }

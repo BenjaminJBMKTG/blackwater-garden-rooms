@@ -409,3 +409,57 @@ td.num, th.num { white-space: nowrap; }
   .nav-desktop { display: none; }
   .nav-toggle { display: inline-block; }
 }
+
+/* Pass 2: sturdier headings, quieter dates and disclosures, mobile enquiry link, plan diagram */
+h1, h2, h3, h4, .brand-name, caption { font-family: "Archivo", "Libre Franklin", "Helvetica Neue", Arial, sans-serif; }
+h1, h2 { font-weight: 800; }
+h3, h4, .brand-name { font-weight: 700; }
+h1 { letter-spacing: -0.02em; }
+
+.dateline, .article-meta { font-size: 0.84rem; color: #4a4a4a; }
+.hero-disclosure {
+  border-left: 0;
+  padding-left: 0;
+  font-size: 0.92rem;
+  color: #3a3a3a;
+}
+.disclosure-box { font-size: 0.9rem; color: #3a3a3a; }
+
+.mobile-enquiry { display: none; }
+@media (max-width: 960px) {
+  .mobile-enquiry { display: block; margin: 0.4rem 0 0; }
+  .mobile-enquiry a { display: inline-block; font-weight: 600; padding: 0.6rem 0; min-height: 44px; }
+}
+
+.town-table a { display: inline-block; min-height: 44px; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.nav-desktop .nav-cta { display: inline-flex; align-items: center; min-height: 44px; padding-top: 0; padding-bottom: 0; }
+
+.steps-plain { padding-left: 0; }
+.steps-plain .step { border-top: 1px solid var(--line); padding: 0.8rem 0 0.2rem; margin-bottom: 0.6rem; }
+.steps-plain .step h3 { margin-top: 0; }
+
+.town-photo { margin-top: 1.6rem; max-width: 720px; }
+
+/* Plan view of the Class E limits */
+.plan-figure { margin: 1.4rem 0 1.6rem; max-width: 40rem; }
+.plan { font-size: 0.95rem; line-height: 1.4; color: var(--ink); }
+.plan p { margin: 0; max-width: none; }
+.plan-road { text-align: center; font-weight: 700; padding: 0.2rem 0 0.4rem; border-bottom: 4px solid var(--ink); margin-bottom: 0.5rem !important; }
+.plan-plot { border: 2px solid var(--ink); background: #e3e3e3; padding: 0.5rem; }
+.plan-zone-note { font-size: 0.875rem; font-weight: 600; padding: 0.1rem 0.3rem 0.5rem; }
+.plan-inner { background: #fff; border: 1px dashed #555; }
+.plan-front { padding: 0.7rem 0.8rem; background: #f6f6f6; }
+.plan-house { background: var(--ink); color: #fff; font-weight: 700; text-align: center; padding: 1.1rem 0.5rem; margin: 0 12%; }
+.plan-principal { text-align: center; border-bottom: 3px solid var(--ink); margin: 0 12% 0 !important; padding: 0.5rem 0 0.15rem; font-size: 0.875rem; font-weight: 600; }
+.plan-rear { padding: 1.4rem 0.8rem 1rem; display: flex; justify-content: center; }
+.plan-room { border: 2px solid var(--ink); background: #fff; padding: 0.6rem 0.8rem; max-width: 24rem; }
+.plan-room-title { font-weight: 700; }
+.plan-room ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+.plan-room li { margin: 0; }
+.plan-figure figcaption { font-size: 0.875rem; line-height: 1.45; color: #3d3d3d; margin-top: 0.5rem; max-width: 40rem; }
+.plan-figure figcaption a { color: #3d3d3d; }
+
+@media (max-width: 760px) {
+  table.stack tr > td:first-child::before, table.stack tr > :first-child::before { content: none; }
+}
+.plan-figure figcaption, .prose .place-photo figcaption, .place-photo figcaption { max-width: 33rem; }

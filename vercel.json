@@ -1,4 +1,17 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "blackwater-garden-rooms.vercel.app"
+        }
+      ],
+      "destination": "https://www.blackwatergardenrooms.co.uk/:path*",
+      "permanent": true
+    }
+  ]
 }
