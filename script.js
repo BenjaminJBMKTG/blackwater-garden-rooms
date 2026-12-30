@@ -67,7 +67,7 @@
         if (v && /[^\d\s+()-]/.test(v)) return 'Use digits only in the phone number.';
         return '';
       }
-      if (field.required && !v) return 'Enter ' + labelFor(field).toLowerCase().replace(/^your /, 'your ') + '.';
+      if (field.required && !v) return 'Fill in the ' + labelFor(field).toLowerCase() + ' field.';
       if (field === postcode && v && !POSTCODE.test(v)) return 'Enter a UK postcode, for example CM1 1AB.';
       return '';
     }
