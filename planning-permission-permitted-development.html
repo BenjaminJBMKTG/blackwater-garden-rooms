@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://www.blackwatergardenrooms.co.uk/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Blackwater Garden Rooms, an independent guide to garden room costs and planning rules in Essex, beside an illustrative photo of a garden room by Lorna Satchell (CC BY-SA 4.0)">
+  <meta property="og:image:alt" content="Blackwater Garden Rooms, an independent Essex guide, beside a scale plan of the Class E permitted development limits for a garden room">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.blackwatergardenrooms.co.uk/assets/og-image.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -161,33 +161,88 @@
             </ul>
           </div>
 
+          <p><a href="/#pd-checker">Use the permitted development checker on the homepage</a></p>
+
           <h2>Class E permitted development rules in full</h2>
 
 <figure class="plan-figure">
-            <div class="plan">
-              <p class="plan-road">Road</p>
-              <div class="plan-plot">
-                <div class="plan-inner">
-                  <p class="plan-front">Forward of the principal elevation: no outbuilding under Class E</p>
-                  <p class="plan-principal"><span>Principal elevation</span></p>
-                  <div class="plan-house">House</div>
-                  <div class="plan-rear">
-                    <div class="plan-room">
-                      <p class="plan-room-title">Garden room</p>
-                      <p>More than 2m from a boundary:</p>
-                      <ul>
-                        <li>Dual-pitched roof: 4m maximum height</li>
-                        <li>Any other roof: 3m maximum height</li>
-                        <li>Eaves: 2.5m maximum</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p class="plan-key"><span class="plan-swatch" aria-hidden="true"></span><span>Shaded strip: within 2m of a boundary, 2.5m maximum overall height</span></p>
-            </div>
-            <figcaption>Plan view of a plot, not to scale. The garden room must also be single storey, and outbuildings and extensions together must cover no more than half the land around the original house. Source: <a href="https://www.planningportal.co.uk/permission/common-projects/outbuildings/planning-permission" rel="noopener noreferrer">Planning Portal, outbuildings</a>.</figcaption>
-          </figure>
+  <svg class="plan-svg" viewBox="0 0 320 470" width="320" height="470" role="img" aria-labelledby="plan-title plan-desc" xmlns="http://www.w3.org/2000/svg" font-family="Libre Franklin, Helvetica, Arial, sans-serif">
+    <title id="plan-title">Plan of a house plot showing the Class E limits for a garden room</title>
+    <desc id="plan-desc">A scale plan. The road is at the top, then the front garden and the house, whose road-facing wall is the principal elevation. Nothing can go forward of that wall under Class E. A shaded strip 2 metres wide runs along the plot boundary, where the overall height is capped at 2.5 metres. A garden room in the rear garden, more than 2 metres from the boundary, can be up to 3 metres high, or 4 metres with a dual-pitched roof, with eaves no higher than 2.5 metres.</desc>
+    <style>
+      .pl-line { stroke: #111; stroke-width: 1.5; fill: none; }
+      .pl-bound { stroke: #111; stroke-width: 2.5; fill: none; }
+      .pl-dim { stroke: #3d3d3d; stroke-width: 1; }
+      .pl-t { fill: #111; font-size: 15px; }
+      .pl-b { fill: #111; font-size: 15px; font-weight: 700; }
+      .pl-w { fill: #fff; font-size: 16px; font-weight: 700; }
+      .pl-s { fill: #1c1c1c; font-size: 14px; }
+    </style>
+    <defs>
+      <marker id="plan-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0.5 L7.5 4 L0 7.5 Z" fill="#111"/>
+      </marker>
+    </defs>
+
+    <!-- road -->
+    <rect x="0" y="0" width="320" height="30" fill="#eeeeee"/>
+    <line x1="0" y1="30" x2="320" y2="30" class="pl-line"/>
+    <text x="160" y="21" text-anchor="middle" class="pl-b">Road</text>
+
+    <!-- plot: 20m wide, 30m deep, 10 units per metre -->
+    <rect x="50" y="42" width="200" height="300" fill="#ffffff"/>
+    <!-- 2m strip along the boundary -->
+    <path fill="#d3c7ad" fill-rule="evenodd" d="M50 42 H250 V342 H50 Z M70 62 H230 V322 H70 Z"/>
+    <rect x="50" y="42" width="200" height="300" class="pl-bound"/>
+    <rect x="70" y="62" width="160" height="260" fill="none" stroke="#6b5a3e" stroke-width="1" stroke-dasharray="4 3"/>
+
+    <!-- front garden, forward of the principal elevation -->
+
+    <!-- house: 12m x 8m -->
+    <rect x="90" y="92" width="120" height="80" fill="#111111"/>
+    <text x="150" y="138" text-anchor="middle" class="pl-w">House</text>
+    <!-- principal elevation: road-facing wall -->
+    <line x1="90" y1="92" x2="210" y2="92" stroke="#6b5a3e" stroke-width="4"/>
+    <text x="150" y="84" text-anchor="middle" class="pl-b">Principal elevation</text>
+
+    <!-- garden room 4m x 3m, more than 2m from boundaries -->
+    <rect x="130" y="222" width="40" height="30" fill="#ffffff" stroke="#111" stroke-width="2"/>
+    <line x1="130" y1="237" x2="170" y2="237" stroke="#111" stroke-width="1"/>
+    <text x="150" y="272" text-anchor="middle" class="pl-b">Garden room</text>
+    <text x="150" y="290" text-anchor="middle" class="pl-s">3m, or 4m if</text>
+    <text x="150" y="307" text-anchor="middle" class="pl-s">dual-pitched</text>
+
+    <!-- 2m dimension across the left strip -->
+    <line x1="50" y1="300" x2="70" y2="300" class="pl-dim"/>
+    <line x1="50" y1="295" x2="50" y2="305" class="pl-dim"/>
+    <line x1="70" y1="295" x2="70" y2="305" class="pl-dim"/>
+    <text x="60" y="318" text-anchor="middle" class="pl-b">2m</text>
+
+    <!-- scale bar -->
+    <line x1="50" y1="362" x2="150" y2="362" stroke="#111" stroke-width="1.5"/>
+    <line x1="50" y1="357" x2="50" y2="367" stroke="#111" stroke-width="1.5"/>
+    <line x1="100" y1="358" x2="100" y2="366" stroke="#111" stroke-width="1.5"/>
+    <line x1="150" y1="357" x2="150" y2="367" stroke="#111" stroke-width="1.5"/>
+    <text x="50" y="382" text-anchor="middle" class="pl-s">0</text>
+    <text x="100" y="382" text-anchor="middle" class="pl-s">5m</text>
+    <text x="150" y="382" text-anchor="middle" class="pl-s">10m</text>
+    <text x="250" y="372" text-anchor="end" class="pl-s">Scale plan</text>
+
+    <!-- key -->
+    <rect x="50" y="398" width="16" height="12" fill="#d3c7ad" stroke="#6b5a3e" stroke-width="1"/>
+    <text x="72" y="409" class="pl-s">Within 2m of boundary: 2.5m max</text>
+    <line x1="50" y1="428" x2="66" y2="428" stroke="#6b5a3e" stroke-width="4"/>
+    <text x="72" y="433" class="pl-s">Principal elevation faces road</text>
+    <text x="50" y="458" class="pl-s">Eaves: 2.5m max. Single storey only.</text>
+  </svg>
+  <ul class="plan-notes">
+    <li><strong>Within 2m of a boundary:</strong> 2.5m maximum overall height.</li>
+    <li><strong>More than 2m from a boundary:</strong> 3m maximum height, or 4m with a dual-pitched roof. Eaves no higher than 2.5m.</li>
+    <li><strong>Forward of the principal elevation:</strong> no outbuilding under Class E.</li>
+    <li>Single storey only. Outbuildings and extensions together can cover no more than half the land around the original house.</li>
+  </ul>
+  <figcaption>The plot shown is 20m by 30m, drawn to scale as an example. Source: <a href="https://www.planningportal.co.uk/permission/common-projects/outbuildings/planning-permission" rel="noopener noreferrer">Planning Portal, outbuildings</a>.</figcaption>
+</figure>
 
           <p>Under Schedule 2, Part 1, Class E of the Town and Country Planning (General Permitted Development) (England) Order 2015, as summarised on the <a href="https://www.planningportal.co.uk/permission/common-projects/outbuildings/planning-permission" rel="noopener noreferrer">UK Planning Portal</a>, a detached garden room is permitted development only when every single condition below is met:</p>
 
@@ -254,7 +309,7 @@
           <div class="faq-list">
             <details class="faq-item"><summary>How close to my boundary fence can I build a garden room?</summary><p>Under Class E permitted development, you can build right up to a boundary provided the overall roof height does not exceed 2.5 metres. If the internal floor area is between 15 and 30 square metres, Building Regulations require it to be at least 1 metre from the boundary unless built substantially of non-combustible materials.</p></details>
             <details class="faq-item"><summary>Can I build a garden room in an Essex Conservation Area without planning permission?</summary><p>Rear garden outbuildings in Conservation Areas can still qualify under permitted development if they meet all standard Class E height and area rules, but outbuildings placed at the side of the house require planning permission. Always check whether your council has an Article 4 Direction removing permitted development rights.</p></details>
-            <details class="faq-item"><summary>Should I apply for a Lawful Development Certificate (LDC)?</summary><p>An LDC is optional for permitted development builds, but some homeowners apply for one because it gives written confirmation from the council that the building is lawful. That document is especially useful when you come to sell the house.</p></details>
+            <details class="faq-item" id="ldc"><summary>Should I apply for a Lawful Development Certificate (LDC)?</summary><p>An LDC is optional for permitted development builds, but some homeowners apply for one because it gives written confirmation from the council that the building is lawful. That document is especially useful when you come to sell the house.</p></details>
           </div>
         </article>
                 <aside class="sidebar" aria-label="Related guides and quote request">

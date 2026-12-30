@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://www.blackwatergardenrooms.co.uk/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Blackwater Garden Rooms, an independent guide to garden room costs and planning rules in Essex, beside an illustrative photo of a garden room by Lorna Satchell (CC BY-SA 4.0)">
+  <meta property="og:image:alt" content="Blackwater Garden Rooms, an independent Essex guide, beside a scale plan of the Class E permitted development limits for a garden room">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.blackwatergardenrooms.co.uk/assets/og-image.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -80,7 +80,7 @@
       <div class="container lead-grid">
         <div class="lead-copy">
           <p class="dateline">Updated 30 December 2026</p>
-          <h1>Garden room costs and planning rules for Essex</h1>
+          <h1>Can you build a garden room without planning permission, and what will it cost?</h1>
           <p class="hero-disclosure">Blackwater Garden Rooms is an independent Essex guide, not a builder. If you ask for quotes, we pass your enquiry to a partner garden room builder, who may pay us a referral fee.</p>
           <div class="actions">
             <a class="btn" href="#enquiry">Send an enquiry</a>
@@ -88,13 +88,84 @@
           <p class="standfirst"><a href="https://www.checkatrade.com/blog/cost-guides/garden-room-cost-guide/" rel="noopener noreferrer">Checkatrade</a>'s 2026 guide puts the average turnkey garden office pod at £11,750, with a range of £3,500 to £20,000. Most garden offices on houses can be built without planning permission, as long as they stay within the Class E limits on height, position and size.</p>
         </div>
 
-        <figure class="place-photo lead-photo">
-    <picture>
-      <source type="image/webp" srcset="/assets/photos/garden-room-example-800.webp 800w, /assets/photos/garden-room-example-1400.webp 1400w" sizes="(max-width: 960px) calc(100vw - 2.2rem), 540px">
-      <img src="/assets/photos/garden-room-example-1400.jpg" srcset="/assets/photos/garden-room-example-800.jpg 800w, /assets/photos/garden-room-example-1400.jpg 1400w" sizes="(max-width: 960px) calc(100vw - 2.2rem), 540px" width="1920" height="1328" alt="A small flat-roofed garden room with dark charred timber cladding, glazed doors and a lawn in front" fetchpriority="high" decoding="async">
-    </picture>
-    <figcaption>An example of a garden room, with charred timber cladding. This is an illustrative photo of one manufacturer's building. It is not our work or a partner builder's. Photo: <a href="https://commons.wikimedia.org/wiki/File:Okopod_garden_room.jpg" rel="noopener noreferrer">Lorna Satchell</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener noreferrer">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
-  </figure>
+        <figure class="plan-figure plan-hero">
+  <svg class="plan-svg" viewBox="0 0 320 470" width="320" height="470" role="img" aria-labelledby="plan-title plan-desc" xmlns="http://www.w3.org/2000/svg" font-family="Libre Franklin, Helvetica, Arial, sans-serif">
+    <title id="plan-title">Plan of a house plot showing the Class E limits for a garden room</title>
+    <desc id="plan-desc">A scale plan. The road is at the top, then the front garden and the house, whose road-facing wall is the principal elevation. Nothing can go forward of that wall under Class E. A shaded strip 2 metres wide runs along the plot boundary, where the overall height is capped at 2.5 metres. A garden room in the rear garden, more than 2 metres from the boundary, can be up to 3 metres high, or 4 metres with a dual-pitched roof, with eaves no higher than 2.5 metres.</desc>
+    <style>
+      .pl-line { stroke: #111; stroke-width: 1.5; fill: none; }
+      .pl-bound { stroke: #111; stroke-width: 2.5; fill: none; }
+      .pl-dim { stroke: #3d3d3d; stroke-width: 1; }
+      .pl-t { fill: #111; font-size: 15px; }
+      .pl-b { fill: #111; font-size: 15px; font-weight: 700; }
+      .pl-w { fill: #fff; font-size: 16px; font-weight: 700; }
+      .pl-s { fill: #1c1c1c; font-size: 14px; }
+    </style>
+    <defs>
+      <marker id="plan-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0.5 L7.5 4 L0 7.5 Z" fill="#111"/>
+      </marker>
+    </defs>
+
+    <!-- road -->
+    <rect x="0" y="0" width="320" height="30" fill="#eeeeee"/>
+    <line x1="0" y1="30" x2="320" y2="30" class="pl-line"/>
+    <text x="160" y="21" text-anchor="middle" class="pl-b">Road</text>
+
+    <!-- plot: 20m wide, 30m deep, 10 units per metre -->
+    <rect x="50" y="42" width="200" height="300" fill="#ffffff"/>
+    <!-- 2m strip along the boundary -->
+    <path fill="#d3c7ad" fill-rule="evenodd" d="M50 42 H250 V342 H50 Z M70 62 H230 V322 H70 Z"/>
+    <rect x="50" y="42" width="200" height="300" class="pl-bound"/>
+    <rect x="70" y="62" width="160" height="260" fill="none" stroke="#6b5a3e" stroke-width="1" stroke-dasharray="4 3"/>
+
+    <!-- front garden, forward of the principal elevation -->
+
+    <!-- house: 12m x 8m -->
+    <rect x="90" y="92" width="120" height="80" fill="#111111"/>
+    <text x="150" y="138" text-anchor="middle" class="pl-w">House</text>
+    <!-- principal elevation: road-facing wall -->
+    <line x1="90" y1="92" x2="210" y2="92" stroke="#6b5a3e" stroke-width="4"/>
+    <text x="150" y="84" text-anchor="middle" class="pl-b">Principal elevation</text>
+
+    <!-- garden room 4m x 3m, more than 2m from boundaries -->
+    <rect x="130" y="222" width="40" height="30" fill="#ffffff" stroke="#111" stroke-width="2"/>
+    <line x1="130" y1="237" x2="170" y2="237" stroke="#111" stroke-width="1"/>
+    <text x="150" y="272" text-anchor="middle" class="pl-b">Garden room</text>
+    <text x="150" y="290" text-anchor="middle" class="pl-s">3m, or 4m if</text>
+    <text x="150" y="307" text-anchor="middle" class="pl-s">dual-pitched</text>
+
+    <!-- 2m dimension across the left strip -->
+    <line x1="50" y1="300" x2="70" y2="300" class="pl-dim"/>
+    <line x1="50" y1="295" x2="50" y2="305" class="pl-dim"/>
+    <line x1="70" y1="295" x2="70" y2="305" class="pl-dim"/>
+    <text x="60" y="318" text-anchor="middle" class="pl-b">2m</text>
+
+    <!-- scale bar -->
+    <line x1="50" y1="362" x2="150" y2="362" stroke="#111" stroke-width="1.5"/>
+    <line x1="50" y1="357" x2="50" y2="367" stroke="#111" stroke-width="1.5"/>
+    <line x1="100" y1="358" x2="100" y2="366" stroke="#111" stroke-width="1.5"/>
+    <line x1="150" y1="357" x2="150" y2="367" stroke="#111" stroke-width="1.5"/>
+    <text x="50" y="382" text-anchor="middle" class="pl-s">0</text>
+    <text x="100" y="382" text-anchor="middle" class="pl-s">5m</text>
+    <text x="150" y="382" text-anchor="middle" class="pl-s">10m</text>
+    <text x="250" y="372" text-anchor="end" class="pl-s">Scale plan</text>
+
+    <!-- key -->
+    <rect x="50" y="398" width="16" height="12" fill="#d3c7ad" stroke="#6b5a3e" stroke-width="1"/>
+    <text x="72" y="409" class="pl-s">Within 2m of boundary: 2.5m max</text>
+    <line x1="50" y1="428" x2="66" y2="428" stroke="#6b5a3e" stroke-width="4"/>
+    <text x="72" y="433" class="pl-s">Principal elevation faces road</text>
+    <text x="50" y="458" class="pl-s">Eaves: 2.5m max. Single storey only.</text>
+  </svg>
+  <ul class="plan-notes">
+    <li><strong>Within 2m of a boundary:</strong> 2.5m maximum overall height.</li>
+    <li><strong>More than 2m from a boundary:</strong> 3m maximum height, or 4m with a dual-pitched roof. Eaves no higher than 2.5m.</li>
+    <li><strong>Forward of the principal elevation:</strong> no outbuilding under Class E.</li>
+    <li>Single storey only. Outbuildings and extensions together can cover no more than half the land around the original house.</li>
+  </ul>
+  <figcaption>The plot shown is 20m by 30m, drawn to scale as an example. Source: <a href="https://www.planningportal.co.uk/permission/common-projects/outbuildings/planning-permission" rel="noopener noreferrer">Planning Portal, outbuildings</a>.</figcaption>
+</figure>
       </div>
     </section>
 
@@ -146,31 +217,7 @@
           </div>
           <p class="source-note">Source: <a href="https://www.planningportal.co.uk/permission/common-projects/outbuildings/planning-permission" rel="noopener noreferrer">Planning Portal, outbuildings</a>. In conservation areas, an outbuilding at the side of the house needs planning permission.</p>
 
-<figure class="plan-figure">
-            <div class="plan">
-              <p class="plan-road">Road</p>
-              <div class="plan-plot">
-                <div class="plan-inner">
-                  <p class="plan-front">Forward of the principal elevation: no outbuilding under Class E</p>
-                  <p class="plan-principal"><span>Principal elevation</span></p>
-                  <div class="plan-house">House</div>
-                  <div class="plan-rear">
-                    <div class="plan-room">
-                      <p class="plan-room-title">Garden room</p>
-                      <p>More than 2m from a boundary:</p>
-                      <ul>
-                        <li>Dual-pitched roof: 4m maximum height</li>
-                        <li>Any other roof: 3m maximum height</li>
-                        <li>Eaves: 2.5m maximum</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p class="plan-key"><span class="plan-swatch" aria-hidden="true"></span><span>Shaded strip: within 2m of a boundary, 2.5m maximum overall height</span></p>
-            </div>
-            <figcaption>Plan view of a plot, not to scale. The garden room must also be single storey, and outbuildings and extensions together must cover no more than half the land around the original house. Source: <a href="https://www.planningportal.co.uk/permission/common-projects/outbuildings/planning-permission" rel="noopener noreferrer">Planning Portal, outbuildings</a>.</figcaption>
-          </figure>
+
 
           <p><a href="/planning-permission-permitted-development">More on planning permission and permitted development</a></p>
         </div>
@@ -186,6 +233,96 @@
           <p class="source-note">Source: <a href="https://www.planningportal.co.uk/permission/common-projects/outbuildings/is-building-regulations-approval-needed-for-an-outbuilding" rel="noopener noreferrer">Planning Portal, building regulations for outbuildings</a>.</p>
           <p>A room with sleeping accommodation falls outside these exemptions. See <a href="/garden-office-vs-annexe">garden office or annexe</a>.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+<section class="checker" id="pd-checker" aria-labelledby="pd-checker-title">
+  <h2 id="pd-checker-title">Check the permitted development limits</h2>
+  <p class="checker-note">Answer what you know about your plot. This is a guide based on the Class E rules, not a legal decision. Your council decides.</p>
+  <form class="checker-form" data-pd-checker novalidate>
+    <fieldset>
+      <legend>Is the property a house, or a flat or maisonette?</legend>
+      <label><input type="radio" name="property" value="house"> A house</label>
+      <label><input type="radio" name="property" value="flat"> A flat or maisonette</label>
+      <label><input type="radio" name="property" value="unsure" checked> Not sure</label>
+    </fieldset>
+    <fieldset>
+      <legend>Is the house listed, or in the grounds of a listed building?</legend>
+      <label><input type="radio" name="listed" value="yes"> Yes</label>
+      <label><input type="radio" name="listed" value="no"> No</label>
+      <label><input type="radio" name="listed" value="unsure" checked> Not sure</label>
+    </fieldset>
+    <fieldset>
+      <legend>Where would the garden room go?</legend>
+      <label><input type="radio" name="position" value="rear"> Behind the house, in the rear garden</label>
+      <label><input type="radio" name="position" value="side"> At the side of the house</label>
+      <label><input type="radio" name="position" value="front"> Forward of the front wall of the house</label>
+      <label><input type="radio" name="position" value="unsure" checked> Not sure</label>
+    </fieldset>
+    <fieldset>
+      <legend>Is the property in a conservation area or the Dedham Vale National Landscape?</legend>
+      <label><input type="radio" name="designated" value="conservation"> A conservation area</label>
+      <label><input type="radio" name="designated" value="national"> Dedham Vale National Landscape</label>
+      <label><input type="radio" name="designated" value="no"> Neither</label>
+      <label><input type="radio" name="designated" value="unsure" checked> Not sure</label>
+    </fieldset>
+    <fieldset>
+      <legend>If it is in the Dedham Vale National Landscape, would it be more than 20m from the house and larger than 10 square metres?</legend>
+      <label><input type="radio" name="dedham" value="yes"> Yes</label>
+      <label><input type="radio" name="dedham" value="no"> No</label>
+      <label><input type="radio" name="dedham" value="na" checked> Not applicable or not sure</label>
+    </fieldset>
+    <fieldset>
+      <legend>Would any part of it be within 2m of a boundary?</legend>
+      <label><input type="radio" name="boundary" value="yes"> Yes</label>
+      <label><input type="radio" name="boundary" value="no"> No</label>
+      <label><input type="radio" name="boundary" value="unsure" checked> Not sure</label>
+    </fieldset>
+    <fieldset>
+      <legend>What roof would it have?</legend>
+      <label><input type="radio" name="roof" value="dual"> Dual-pitched roof</label>
+      <label><input type="radio" name="roof" value="other"> Flat, monopitch or other roof</label>
+      <label><input type="radio" name="roof" value="unsure" checked> Not sure</label>
+    </fieldset>
+    <div class="checker-numbers">
+      <div class="form-field">
+        <label for="pd-height">Overall height, in metres</label>
+        <input id="pd-height" name="height" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 2.5">
+      </div>
+      <div class="form-field">
+        <label for="pd-eaves">Eaves height, in metres</label>
+        <input id="pd-eaves" name="eaves" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 2.3">
+      </div>
+    </div>
+    <fieldset>
+      <legend>Would the garden room, plus any extensions and other outbuildings, cover more than half the land around the original house?</legend>
+      <label><input type="radio" name="coverage" value="yes"> Yes</label>
+      <label><input type="radio" name="coverage" value="no"> No</label>
+      <label><input type="radio" name="coverage" value="unsure" checked> Not sure</label>
+    </fieldset>
+    <fieldset>
+      <legend>Would it include sleeping accommodation, such as a bedroom or a self-contained annexe?</legend>
+      <label><input type="radio" name="sleeping" value="yes"> Yes</label>
+      <label><input type="radio" name="sleeping" value="no"> No</label>
+      <label><input type="radio" name="sleeping" value="unsure" checked> Not sure</label>
+    </fieldset>
+    <button class="btn btn-plain" type="submit">Check my answers</button>
+  </form>
+  <div class="checker-result" data-pd-result aria-live="polite" tabindex="-1"></div>
+  <p class="checker-links">Read the <a href="/planning-permission-permitted-development">planning permission guide</a>, the <a href="https://www.planningportal.co.uk/permission/common-projects/outbuildings/planning-permission" rel="noopener noreferrer">Planning Portal outbuildings guidance</a>, or about <a href="/planning-permission-permitted-development#ldc">Lawful Development Certificates</a>.</p>
+</section>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container essex-notes">
+        <h2>What differs across Essex</h2>
+        <p>The Class E limits are national, but three local points come up often in Essex.</p>
+        <p><strong>Conservation areas.</strong> In a conservation area, an outbuilding at the side of the house needs planning permission, and an Article 4 Direction can remove permitted development rights. <a href="/garden-rooms-chelmsford">Chelmsford</a> has conservation areas including Old Moulsham, Writtle and Great Baddow, and <a href="/garden-rooms-southend-on-sea">Southend-on-Sea</a> includes Leigh and Chalkwell.</p>
+        <p><strong>London Clay.</strong> Across much of Chelmsford, Brentwood, Maldon, Basildon and Southend-on-Sea, gardens sit on shrinkable London Clay, which affects the choice of foundation. See <a href="/garden-room-foundations-essex">foundations on Essex clay</a>.</p>
+        <p><strong>Flood zones.</strong> Low-lying plots around Heybridge, Goldhanger, Tollesbury and the Crouch and Blackwater estuaries sit in Flood Zones 2 and 3. See the <a href="/garden-rooms-maldon">Maldon and Blackwater guide</a>.</p>
       </div>
     </section>
 
@@ -367,6 +504,7 @@
   </footer>
 
   <script src="/script.js" defer></script>
+  <script src="/pd-checker.js" defer></script>
   <script src="/ab-leads.js" data-site="blackwater-garden-rooms" defer></script>
 </body>
 </html>
