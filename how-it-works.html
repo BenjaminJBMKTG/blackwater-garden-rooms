@@ -116,7 +116,8 @@
 <div class="disclosure-box">
   <strong>Before you send this:</strong> Blackwater Garden Rooms is an independent guide run by AB Systems. We do not build garden rooms. Your enquiry goes to a partner garden room builder working in Essex, who will contact you about a quote. The builder may pay us a referral fee. There is no charge to you, and you are under no obligation to accept a quote. See our <a href="/privacy">privacy policy</a>.
 </div>
-<form id="hiw-form" class="form-grid" data-ab-lead data-success="Thank you. Your garden room enquiry has been received and will be passed to a partner garden room builder in Essex." action="https://portal.absystems.io/api/public/leads/blackwater-garden-rooms" method="POST">
+<form id="hiw-form" class="form-grid" data-ab-lead data-success="Thank you. Your enquiry has been received. A partner garden room builder in Essex will contact you by email or phone to discuss your project and a quote. There is no charge and no obligation." action="https://portal.absystems.io/api/public/leads/blackwater-garden-rooms" method="POST">
+  <div class="error-summary" role="alert" tabindex="-1" hidden></div>
   <div class="form-row-2">
     <div class="form-field">
       <label for="hiw-name">Your name</label>
@@ -124,14 +125,14 @@
     </div>
     <div class="form-field">
       <label for="hiw-postcode">Essex postcode</label>
-      <input id="hiw-postcode" name="postcode" type="text" required autocomplete="postal-code" placeholder="e.g. CM9 6AB">
+      <input id="hiw-postcode" name="postcode" type="text" required autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="e.g. CM9 6AB">
     </div>
   </div>
 
   <div class="form-row-2">
     <div class="form-field">
       <label for="hiw-email">Email address</label>
-      <input id="hiw-email" name="email" type="email" autocomplete="email" placeholder="you@example.co.uk">
+      <input id="hiw-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.co.uk">
       <span class="form-hint">Provide an email address, a phone number, or both.</span>
     </div>
     <div class="form-field">
@@ -154,8 +155,8 @@
       </select>
     </div>
     <div class="form-field">
-      <label for="hiw-budget">Approximate budget band (GBP)</label>
-      <select id="hiw-budget" name="budget_band" required>
+      <label for="hiw-budget">Approximate budget band (GBP, optional)</label>
+      <select id="hiw-budget" name="budget_band">
         <option value="">Select budget band</option>
         <option value="Under £15,000">Under £15,000</option>
         <option value="£15,000 to £25,000">£15,000 to £25,000</option>
@@ -168,8 +169,8 @@
   </div>
 
   <div class="form-field">
-    <label for="hiw-timeframe">Target timeframe</label>
-    <select id="hiw-timeframe" name="timeframe" required>
+    <label for="hiw-timeframe">Target timeframe (optional)</label>
+    <select id="hiw-timeframe" name="timeframe">
       <option value="">Select timeframe</option>
       <option value="Within 1 to 3 months">Within 1 to 3 months</option>
       <option value="3 to 6 months">3 to 6 months</option>
@@ -179,17 +180,18 @@
   </div>
 
   <div class="form-field">
-    <label for="hiw-message">Brief project notes (approximate size in metres, access, slope, or planning questions)</label>
-    <textarea id="hiw-message" name="message" required placeholder="Example: Looking for a 4m x 3m insulated garden office in the rear garden. Side gate access is 90cm wide. Near a rear boundary fence, so want to keep within 2.5m permitted development height."></textarea>
+    <label for="hiw-message">Project notes (optional): approximate size in metres, access, slope or planning questions</label>
+    <textarea id="hiw-message" name="message" placeholder="Example: Looking for a 4m x 3m insulated garden office in the rear garden. Side gate access is 90cm wide. Near a rear boundary fence, so want to keep within 2.5m permitted development height."></textarea>
   </div>
 
   <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0">
     <label for="hiw-company-url">Leave this field empty</label>
     <input id="hiw-company-url" type="text" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
   </div>
+  <p class="form-next"><strong>What happens next:</strong> a partner garden room builder in Essex contacts you by email or phone to discuss your project and a quote. There is no charge and no obligation.</p>
 
   <div>
-    <button class="btn btn-primary" type="submit" data-ab-cta>Send enquiry</button>
+    <button class="btn btn-primary" type="submit" data-ab-cta>Send an enquiry</button>
   </div>
 
   <div class="form-status" role="status" aria-live="polite"></div>

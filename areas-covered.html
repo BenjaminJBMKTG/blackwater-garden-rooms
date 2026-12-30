@@ -72,16 +72,16 @@
         </div>
 
         <div class="table-wrap">
-          <table class="town-table">
+          <table class="stack town-table">
             <thead>
               <tr><th scope="col">Town</th><th scope="col">Postcodes</th><th scope="col">Planning authority</th><th scope="col">What the guide covers</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><a href="/garden-rooms-chelmsford">Chelmsford</a></th><td>CM1 to CM3</td><td>Chelmsford City Council</td><td>Conservation areas in Moulsham, Great Baddow, Writtle and Danbury, River Chelmer flood zones, and London Clay foundations</td></tr>
-              <tr><th scope="row"><a href="/garden-rooms-colchester">Colchester</a></th><td>CO1 to CO7</td><td>Colchester City Council</td><td>Lexden and Wivenhoe conservation areas, the Dedham Vale National Landscape 10 square metre limit, and access to Victorian terraces</td></tr>
-              <tr><th scope="row"><a href="/garden-rooms-maldon">Maldon</a></th><td>CM9, CM0</td><td>Maldon District Council</td><td>Listed buildings, flood zones around Heybridge and Burnham-on-Crouch, and cladding near the Blackwater</td></tr>
-              <tr><th scope="row"><a href="/garden-rooms-brentwood">Brentwood</a></th><td>CM13 to CM15</td><td>Brentwood Borough Council</td><td>Metropolitan Green Belt, Shenfield and Hutton conservation areas, and plots with mature trees on clay</td></tr>
-              <tr><th scope="row"><a href="/garden-rooms-southend-on-sea">Southend-on-Sea</a></th><td>SS0 to SS9</td><td>Southend-on-Sea City Council (unitary)</td><td>Flats and maisonettes, Leigh-on-Sea and Chalkwell conservation areas, and fixings near the coast</td></tr>
+              <tr><th scope="row" data-label="Town"><a href="/garden-rooms-chelmsford">Chelmsford</a></th><td data-label="Postcodes">CM1 to CM3</td><td data-label="Planning authority">Chelmsford City Council</td><td data-label="What the guide covers">Conservation areas in Moulsham, Great Baddow, Writtle and Danbury, River Chelmer flood zones, and London Clay foundations</td></tr>
+              <tr><th scope="row" data-label="Town"><a href="/garden-rooms-colchester">Colchester</a></th><td data-label="Postcodes">CO1 to CO7</td><td data-label="Planning authority">Colchester City Council</td><td data-label="What the guide covers">Lexden and Wivenhoe conservation areas, the Dedham Vale National Landscape 10 square metre limit, and access to Victorian terraces</td></tr>
+              <tr><th scope="row" data-label="Town"><a href="/garden-rooms-maldon">Maldon</a></th><td data-label="Postcodes">CM9, CM0</td><td data-label="Planning authority">Maldon District Council</td><td data-label="What the guide covers">Listed buildings, flood zones around Heybridge and Burnham-on-Crouch, and cladding near the Blackwater</td></tr>
+              <tr><th scope="row" data-label="Town"><a href="/garden-rooms-brentwood">Brentwood</a></th><td data-label="Postcodes">CM13 to CM15</td><td data-label="Planning authority">Brentwood Borough Council</td><td data-label="What the guide covers">Metropolitan Green Belt, Shenfield and Hutton conservation areas, and plots with mature trees on clay</td></tr>
+              <tr><th scope="row" data-label="Town"><a href="/garden-rooms-southend-on-sea">Southend-on-Sea</a></th><td data-label="Postcodes">SS0 to SS9</td><td data-label="Planning authority">Southend-on-Sea City Council (unitary)</td><td data-label="What the guide covers">Flats and maisonettes, Leigh-on-Sea and Chalkwell conservation areas, and fixings near the coast</td></tr>
             </tbody>
           </table>
         </div>
@@ -106,9 +106,10 @@
         <div class="form-panel">
           <h3>Enquiry form</h3>
 <div class="disclosure-box">
-  <strong>Before you send this:</strong> Blackwater Garden Rooms is an independent guide run by AB Systems. We do not build garden rooms. Your enquiry goes to a partner garden room builder working in Essex, who will contact you about a quote. The builder may pay us a referral fee. There is no charge to you, and you are under no obligation to accept a quote. See our <a href="/privacy">privacy policy</a>.
+  Blackwater Garden Rooms is an independent Essex guide, not a builder. Your enquiry goes to a partner garden room builder in Essex, who may pay us a referral fee. Free, no obligation. <a href="/how-it-works">How enquiries work</a>.
 </div>
-<form id="areas-form" class="form-grid" data-ab-lead data-success="Thank you. Your garden room enquiry has been received and will be passed to a partner garden room builder in Essex." action="https://portal.absystems.io/api/public/leads/blackwater-garden-rooms" method="POST">
+<form id="areas-form" class="form-grid" data-ab-lead data-success="Thank you. Your enquiry has been received. A partner garden room builder in Essex will contact you by email or phone to discuss your project and a quote. There is no charge and no obligation." action="https://portal.absystems.io/api/public/leads/blackwater-garden-rooms" method="POST">
+  <div class="error-summary" role="alert" tabindex="-1" hidden></div>
   <div class="form-row-2">
     <div class="form-field">
       <label for="areas-name">Your name</label>
@@ -116,14 +117,14 @@
     </div>
     <div class="form-field">
       <label for="areas-postcode">Essex postcode</label>
-      <input id="areas-postcode" name="postcode" type="text" required autocomplete="postal-code" placeholder="e.g. CM9 6AB">
+      <input id="areas-postcode" name="postcode" type="text" required autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="e.g. CM9 6AB">
     </div>
   </div>
 
   <div class="form-row-2">
     <div class="form-field">
       <label for="areas-email">Email address</label>
-      <input id="areas-email" name="email" type="email" autocomplete="email" placeholder="you@example.co.uk">
+      <input id="areas-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.co.uk">
       <span class="form-hint">Provide an email address, a phone number, or both.</span>
     </div>
     <div class="form-field">
@@ -146,8 +147,8 @@
       </select>
     </div>
     <div class="form-field">
-      <label for="areas-budget">Approximate budget band (GBP)</label>
-      <select id="areas-budget" name="budget_band" required>
+      <label for="areas-budget">Approximate budget band (GBP, optional)</label>
+      <select id="areas-budget" name="budget_band">
         <option value="">Select budget band</option>
         <option value="Under £15,000">Under £15,000</option>
         <option value="£15,000 to £25,000">£15,000 to £25,000</option>
@@ -160,8 +161,8 @@
   </div>
 
   <div class="form-field">
-    <label for="areas-timeframe">Target timeframe</label>
-    <select id="areas-timeframe" name="timeframe" required>
+    <label for="areas-timeframe">Target timeframe (optional)</label>
+    <select id="areas-timeframe" name="timeframe">
       <option value="">Select timeframe</option>
       <option value="Within 1 to 3 months">Within 1 to 3 months</option>
       <option value="3 to 6 months">3 to 6 months</option>
@@ -171,17 +172,18 @@
   </div>
 
   <div class="form-field">
-    <label for="areas-message">Brief project notes (approximate size in metres, access, slope, or planning questions)</label>
-    <textarea id="areas-message" name="message" required placeholder="Example: Looking for a 4m x 3m insulated garden office in the rear garden. Side gate access is 90cm wide. Near a rear boundary fence, so want to keep within 2.5m permitted development height."></textarea>
+    <label for="areas-message">Project notes (optional): approximate size in metres, access, slope or planning questions</label>
+    <textarea id="areas-message" name="message" placeholder="Example: Looking for a 4m x 3m insulated garden office in the rear garden. Side gate access is 90cm wide. Near a rear boundary fence, so want to keep within 2.5m permitted development height."></textarea>
   </div>
 
   <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0">
     <label for="areas-company-url">Leave this field empty</label>
     <input id="areas-company-url" type="text" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
   </div>
+  <p class="form-next"><strong>What happens next:</strong> a partner garden room builder in Essex contacts you by email or phone to discuss your project and a quote. There is no charge and no obligation.</p>
 
   <div>
-    <button class="btn btn-primary" type="submit" data-ab-cta>Send enquiry</button>
+    <button class="btn btn-primary" type="submit" data-ab-cta>Send an enquiry</button>
   </div>
 
   <div class="form-status" role="status" aria-live="polite"></div>

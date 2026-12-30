@@ -155,7 +155,7 @@
 
           <h2>Comparing the three main garden room foundation types</h2>
           <div class="table-wrap">
-            <table>
+            <table class="stack">
               <thead>
                 <tr>
                   <th>Foundation type</th>
@@ -166,22 +166,22 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>Galvanised ground screws</td>
-                  <td>Level or sloped gardens, tight terraced access, plots near mature trees</td>
-                  <td>Installed in 1 day with no concrete mixer lorry, zero skip hire for spoil, adjustable height for slopes.</td>
-                  <td>Requires torque/load test; buried brick rubble or shallow drains can obstruct screw placement.</td>
+                  <td data-label="Foundation type">Galvanised ground screws</td>
+                  <td data-label="Best suited for">Level or sloped gardens, tight terraced access, plots near mature trees</td>
+                  <td data-label="Advantages on Essex plots">Installed in 1 day with no concrete mixer lorry, zero skip hire for spoil, adjustable height for slopes.</td>
+                  <td data-label="Watch-outs">Requires torque/load test; buried brick rubble or shallow drains can obstruct screw placement.</td>
                 </tr>
                 <tr>
-                  <td>Concrete padstones / piers</td>
-                  <td>Firm, well-drained ground (such as sand/gravel pockets north of Colchester)</td>
-                  <td>Cost-effective on flat, stable soil with good airflow beneath timber bearers.</td>
-                  <td>Shallow pads on shrinkable London Clay near trees can settle unevenly over time.</td>
+                  <td data-label="Foundation type">Concrete padstones / piers</td>
+                  <td data-label="Best suited for">Firm, well-drained ground (such as sand/gravel pockets north of Colchester)</td>
+                  <td data-label="Advantages on Essex plots">Cost-effective on flat, stable soil with good airflow beneath timber bearers.</td>
+                  <td data-label="Watch-outs">Shallow pads on shrinkable London Clay near trees can settle unevenly over time.</td>
                 </tr>
                 <tr>
-                  <td>Reinforced concrete raft slab</td>
-                  <td>Heavy gyms, plastered masonry builds, residential annexes, or soft/made-up ground</td>
-                  <td>Spreads load evenly across the footprint; provides a solid, damp-proofed floor base.</td>
-                  <td>Needs excavation, skip/grab lorry access, curing time, and higher cost; can affect nearby tree roots.</td>
+                  <td data-label="Foundation type">Reinforced concrete raft slab</td>
+                  <td data-label="Best suited for">Heavy gyms, plastered masonry builds, residential annexes, or soft/made-up ground</td>
+                  <td data-label="Advantages on Essex plots">Spreads load evenly across the footprint; provides a solid, damp-proofed floor base.</td>
+                  <td data-label="Watch-outs">Needs excavation, skip/grab lorry access, curing time, and higher cost; can affect nearby tree roots.</td>
                 </tr>
               </tbody>
             </table>
@@ -239,9 +239,10 @@
         <div class="form-panel">
           <h3>Request a site survey and foundation recommendation</h3>
 <div class="disclosure-box">
-  <strong>Before you send this:</strong> Blackwater Garden Rooms is an independent guide run by AB Systems. We do not build garden rooms. Your enquiry goes to a partner garden room builder working in Essex, who will contact you about a quote. The builder may pay us a referral fee. There is no charge to you, and you are under no obligation to accept a quote. See our <a href="/privacy">privacy policy</a>.
+  Blackwater Garden Rooms is an independent Essex guide, not a builder. Your enquiry goes to a partner garden room builder in Essex, who may pay us a referral fee. Free, no obligation. <a href="/how-it-works">How enquiries work</a>.
 </div>
-<form id="foundations-form" class="form-grid" data-ab-lead data-success="Thank you. Your garden room enquiry has been received and will be passed to a partner garden room builder in Essex." action="https://portal.absystems.io/api/public/leads/blackwater-garden-rooms" method="POST">
+<form id="foundations-form" class="form-grid" data-ab-lead data-success="Thank you. Your enquiry has been received. A partner garden room builder in Essex will contact you by email or phone to discuss your project and a quote. There is no charge and no obligation." action="https://portal.absystems.io/api/public/leads/blackwater-garden-rooms" method="POST">
+  <div class="error-summary" role="alert" tabindex="-1" hidden></div>
   <div class="form-row-2">
     <div class="form-field">
       <label for="foundations-name">Your name</label>
@@ -249,14 +250,14 @@
     </div>
     <div class="form-field">
       <label for="foundations-postcode">Essex postcode</label>
-      <input id="foundations-postcode" name="postcode" type="text" required autocomplete="postal-code" placeholder="e.g. CM9 6AB">
+      <input id="foundations-postcode" name="postcode" type="text" required autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="e.g. CM9 6AB">
     </div>
   </div>
 
   <div class="form-row-2">
     <div class="form-field">
       <label for="foundations-email">Email address</label>
-      <input id="foundations-email" name="email" type="email" autocomplete="email" placeholder="you@example.co.uk">
+      <input id="foundations-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.co.uk">
       <span class="form-hint">Provide an email address, a phone number, or both.</span>
     </div>
     <div class="form-field">
@@ -279,8 +280,8 @@
       </select>
     </div>
     <div class="form-field">
-      <label for="foundations-budget">Approximate budget band (GBP)</label>
-      <select id="foundations-budget" name="budget_band" required>
+      <label for="foundations-budget">Approximate budget band (GBP, optional)</label>
+      <select id="foundations-budget" name="budget_band">
         <option value="">Select budget band</option>
         <option value="Under £15,000">Under £15,000</option>
         <option value="£15,000 to £25,000">£15,000 to £25,000</option>
@@ -293,8 +294,8 @@
   </div>
 
   <div class="form-field">
-    <label for="foundations-timeframe">Target timeframe</label>
-    <select id="foundations-timeframe" name="timeframe" required>
+    <label for="foundations-timeframe">Target timeframe (optional)</label>
+    <select id="foundations-timeframe" name="timeframe">
       <option value="">Select timeframe</option>
       <option value="Within 1 to 3 months">Within 1 to 3 months</option>
       <option value="3 to 6 months">3 to 6 months</option>
@@ -304,17 +305,18 @@
   </div>
 
   <div class="form-field">
-    <label for="foundations-message">Brief project notes (approximate size in metres, access, slope, or planning questions)</label>
-    <textarea id="foundations-message" name="message" required placeholder="Example: Looking for a 4m x 3m insulated garden office in the rear garden. Side gate access is 90cm wide. Near a rear boundary fence, so want to keep within 2.5m permitted development height."></textarea>
+    <label for="foundations-message">Project notes (optional): approximate size in metres, access, slope or planning questions</label>
+    <textarea id="foundations-message" name="message" placeholder="Example: Looking for a 4m x 3m insulated garden office in the rear garden. Side gate access is 90cm wide. Near a rear boundary fence, so want to keep within 2.5m permitted development height."></textarea>
   </div>
 
   <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0">
     <label for="foundations-company-url">Leave this field empty</label>
     <input id="foundations-company-url" type="text" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
   </div>
+  <p class="form-next"><strong>What happens next:</strong> a partner garden room builder in Essex contacts you by email or phone to discuss your project and a quote. There is no charge and no obligation.</p>
 
   <div>
-    <button class="btn btn-primary" type="submit" data-ab-cta>Send enquiry</button>
+    <button class="btn btn-primary" type="submit" data-ab-cta>Send an enquiry</button>
   </div>
 
   <div class="form-status" role="status" aria-live="polite"></div>
