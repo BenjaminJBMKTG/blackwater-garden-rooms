@@ -18,9 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.blackwatergardenrooms.co.uk/assets/og-image.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0d3640">
+  <link rel="preload" href="/assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
 {
@@ -46,7 +45,7 @@
 }
   </script>
 </head>
-<body>
+<body class="p-checklist">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
@@ -98,7 +97,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="over section">
       <div class="container checklist-sheet">
         <p>This checklist follows the <a href="/choosing-garden-room-builder-deposits">guide to vetting an Essex garden room builder and protecting your deposit</a>. Tick each item before you sign or pay.</p>
 
@@ -131,13 +130,13 @@
         <div class="table-wrap">
           <table class="stack">
             <thead>
-              <tr><th scope="col">Stage</th><th scope="col">Typical share</th><th scope="col">Trigger</th></tr>
+              <tr><th scope="col">Stage</th><th scope="col">Typical share</th><th class="bar" aria-hidden="true"></th><th scope="col">Trigger</th></tr>
             </thead>
             <tbody>
-              <tr><td data-label="Stage">Booking or design deposit</td><td data-label="Typical share">10% to 25%</td><td data-label="Trigger">Signed contract and confirmed build dates</td></tr>
-              <tr><td data-label="Stage">Materials on site or base complete</td><td data-label="Typical share">30% to 40%</td><td data-label="Trigger">Foundations installed and structural kit delivered</td></tr>
-              <tr><td data-label="Stage">Weather-tight shell</td><td data-label="Typical share">25% to 35%</td><td data-label="Trigger">Structure erected, roof fitted, doors and windows installed</td></tr>
-              <tr><td data-label="Stage">Final completion balance</td><td data-label="Typical share">10% to 15%</td><td data-label="Trigger">Finishes complete, snagging cleared, and Part P certificate issued</td></tr>
+              <tr><td data-label="Stage">Booking or design deposit</td><td data-label="Typical share">10% to 25%</td><td class="bar" aria-hidden="true"><i style="--a:10;--b:25" class="share"></i></td><td data-label="Trigger">Signed contract and confirmed build dates</td></tr>
+              <tr><td data-label="Stage">Materials on site or base complete</td><td data-label="Typical share">30% to 40%</td><td class="bar" aria-hidden="true"><i style="--a:30;--b:40" class="share"></i></td><td data-label="Trigger">Foundations installed and structural kit delivered</td></tr>
+              <tr><td data-label="Stage">Weather-tight shell</td><td data-label="Typical share">25% to 35%</td><td class="bar" aria-hidden="true"><i style="--a:25;--b:35" class="share"></i></td><td data-label="Trigger">Structure erected, roof fitted, doors and windows installed</td></tr>
+              <tr><td data-label="Stage">Final completion balance</td><td data-label="Typical share">10% to 15%</td><td class="bar" aria-hidden="true"><i style="--a:10;--b:15" class="share"></i></td><td data-label="Trigger">Finishes complete, snagging cleared, and Part P certificate issued</td></tr>
             </tbody>
           </table>
         </div>
