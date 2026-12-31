@@ -27,3 +27,8 @@ All of them are named at the top of `styles.css`.
 
 ## Never here
 Icons in tinted squares, rows of equal cards, gradients on text, a second typeface, gold on white, a figure without its source, stock people, photographs of rooms this site did not build.
+
+## Logo and files to share
+- The mark is a small garden room with a lit window. `assets/logo-lockup-light.svg` is for white ground, `assets/logo-lockup-dark.svg` for dark. The lettering is drawn as outlines, so neither needs the font. `favicon.svg` is the same mark.
+- `assets/og-image.jpg` (1200 by 630) shows the plot model on the evening light.
+- `assets/garden-room-builder-checklist.pdf` repeats the words of the checklist page. Change one and the other has to follow.
